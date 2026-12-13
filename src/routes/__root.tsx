@@ -82,13 +82,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Powerline Engineering" },
+      { title: "Attestar" },
       {
         name: "description",
         content: "Generator parts, electromechanical services and practical technical training.",
       },
-      { name: "author", content: "Powerline Engineering" },
-      { property: "og:title", content: "Powerline Engineering" },
+      { name: "author", content: "Attestar" },
+      { property: "og:title", content: "Attestar" },
       {
         property: "og:description",
         content: "Generator parts, electromechanical services and practical technical training.",

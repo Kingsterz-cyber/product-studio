@@ -3,4 +3,5 @@
 - [x] Supplied product catalog, search, filters and detail pages
 - [x] Services, training, about and validated contact enquiries
 - [x] Desktop, tablet and mobile quality checks
-- [ ] Real company name and contact information (awaiting owner)
+- [x] Confirmed company name: Attestar
+- [ ] Real company contact information (awaiting owner)

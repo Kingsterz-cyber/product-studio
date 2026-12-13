@@ -86,7 +86,7 @@ function About() {
             ))}
           </div>
           <div className="truth-note">
-            Company profile pending: the legal name, history, verified strengths and real workshop
+            Company profile pending: the history, verified strengths and real workshop
             photographs have not yet been supplied. No certifications or company achievements are
             claimed.
           </div>

@@ -1,9 +1,9 @@
-export const companyName = "Powerline";
+export const companyName = "Attestar";
 export const companyDescriptor = "ENGINEERING";
 export function pageHead(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | ${companyName} Engineering` },
+      { title: `${title} | ${companyName}` },
       { name: "description", content: description },
       { property: "og:title", content: title },
       { property: "og:description", content: description },

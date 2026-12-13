@@ -35,7 +35,7 @@ export function Header() {
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <Link to="/" aria-label="Powerline Engineering home">
+        <Link to="/" aria-label={`${companyName} home`}>
           <Brand />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
@@ -118,7 +118,6 @@ export function Footer() {
               <br />
               Knowledge that powers progress.
             </p>
-            <span className="working-label">Working identity · company name to be confirmed</span>
           </div>
           <div>
             <h3>Explore</h3>
@@ -154,7 +153,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {companyName} Engineering. All rights reserved.
+            © {new Date().getFullYear()} {companyName}. All rights reserved.
           </span>
           <span>Precision in every connection.</span>
           <a href="#top">Back to top ↑</a>
