@@ -1,0 +1,101 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { ArrowUpRight, ArrowLeft, Info } from "lucide-react";
+import { products, categoryName } from "../lib/catalog";
+import { ProductCard } from "../components/product-card";
+import { pageHead } from "../lib/site";
+export const Route = createFileRoute("/products_/$id")({
+  loader: ({ params }) => {
+    const product = products.find((p) => p.id === params.id);
+    if (!product) throw notFound();
+    return product;
+  },
+  head: ({ loaderData }) =>
+    pageHead(
+      loaderData?.name ?? "Product not found",
+      "Product information from the supplied generator component catalogue.",
+    ),
+  notFoundComponent: () => (
+    <div className="container empty-state">
+      <h1>Component not found.</h1>
+      <Link to="/products" className="text-link">
+        Return to the catalogue
+      </Link>
+    </div>
+  ),
+  errorComponent: () => (
+    <div className="container empty-state">
+      <h1>This component could not load.</h1>
+      <Link to="/products">Return to the catalogue</Link>
+    </div>
+  ),
+  component: ProductDetail,
+});
+function ProductDetail() {
+  const p = Route.useLoaderData();
+  const related = products.filter((r) => r.category === p.category && r.id !== p.id).slice(0, 4);
+  return (
+    <div className="container detail-page">
+      <Link to="/products" className="back-link">
+        <ArrowLeft size={16} /> Back to catalogue
+      </Link>
+      <div className="detail-grid">
+        <div className="detail-image">
+          <img src={p.image} alt={p.name} width={650} height={550} fetchPriority="high" />
+        </div>
+        <div className="detail-copy">
+          <span className="eyebrow">{categoryName(p.category)}</span>
+          <h1>{p.name}</h1>
+          <p>
+            A component from the supplied product catalogue. Share your equipment details with our
+            team to confirm the right specification for your application.
+          </p>
+          <dl>
+            <div>
+              <dt>Category</dt>
+              <dd>{categoryName(p.category)}</dd>
+            </div>
+            <div>
+              <dt>Brand</dt>
+              <dd>{p.brand || "To be confirmed"}</dd>
+            </div>
+            <div>
+              <dt>Part number</dt>
+              <dd>{p.part || "To be confirmed"}</dd>
+            </div>
+            <div>
+              <dt>Availability & price</dt>
+              <dd>On enquiry</dd>
+            </div>
+          </dl>
+          <div className="detail-notice">
+            <Info size={20} />
+            <p>
+              {p.provisional
+                ? "Descriptive name is provisional; the source image was unlabelled. "
+                : "Product name and identifiers are based on the supplied filename. "}
+              Technical specifications and compatibility require confirmation. No application
+              compatibility is asserted.
+            </p>
+          </div>
+          <Link
+            to="/contact"
+            search={{ subject: `Quote: ${p.name}${p.part ? ` (${p.part})` : ""}` }}
+            className="button primary"
+          >
+            Request a Quote <ArrowUpRight size={18} />
+          </Link>
+        </div>
+      </div>
+      <section className="detail-related">
+        <span className="eyebrow">CONTINUE EXPLORING</span>
+        <h2>Related components.</h2>
+        <div className="product-grid featured-grid">
+          {related.map((r) => (
+            <ProductCard key={r.id} product={r} />
+          ))}
+        </div>
+        {!related.length && <p>Browse the full catalogue for more component categories.</p>}
+      </section>
+    </div>
+  );
+}

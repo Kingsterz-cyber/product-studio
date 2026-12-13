@@ -1,0 +1,1 @@
+ALTER TABLE public.contact_submissions ADD COLUMN notification_status text NOT NULL DEFAULT 'pending', ADD COLUMN notification_error text;

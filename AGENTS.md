@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the supplied product metadata and asset imports in src/lib/catalog.ts; search and category counts use this single source so catalogue paths agree.
+- Keep site navigation and footer in the root layout; content pages remain separate file routes for direct links and discoverability.
+- Product detail routes use products_.$id.tsx to avoid nesting under the catalogue UI.
+- Keep colors and layout styles in src/styles.css using semantic oklch tokens to preserve the industrial visual system.
+- Contact submissions use a validated server function and a private Cloud table; no public submission read path exists.
