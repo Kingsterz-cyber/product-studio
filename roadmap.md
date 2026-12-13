@@ -4,4 +4,10 @@
 - [x] Services, training, about and validated contact enquiries
 - [x] Desktop, tablet and mobile quality checks
 - [x] Confirmed company name: Attestar
+- [x] Apply cinematic uploaded hero direction and new editorial typography
+- [x] Move Services, Training, About and Contact navigation onto the landing page
+- [x] Redesign product and content cards with glassmorphism
+- [x] Add six support options, editorial pull-quote grid and topic-routed contact form
+- [x] Verify desktop/mobile layouts and enquiry flow
+- [ ] Install official React Bits Pro blocks when a license key is available (local adaptations in use)
 - [ ] Real company contact information (awaiting owner)

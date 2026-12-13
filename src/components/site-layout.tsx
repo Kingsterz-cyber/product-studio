@@ -2,19 +2,21 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X, ArrowRight, Zap } from "lucide-react";
 import { companyName, companyDescriptor } from "../lib/site";
+
 const navigation = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
-  { to: "/services", label: "Services" },
-  { to: "/training", label: "Training" },
-  { to: "/about", label: "About Us" },
-  { to: "/contact", label: "Contact" },
+  { to: "/", hash: "services", label: "Services" },
+  { to: "/", hash: "training", label: "Training" },
+  { to: "/", hash: "about", label: "About Us" },
+  { to: "/", hash: "contact", label: "Contact" },
 ] as const;
+
 export function Brand() {
   return (
     <span className="brand">
       <span className="brand-mark">
-        <Zap size={24} strokeWidth={2.4} />
+        <Zap size={21} strokeWidth={1.8} />
       </span>
       <span>
         <strong>
@@ -26,21 +28,36 @@ export function Brand() {
     </span>
   );
 }
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const path = useRouterState({ select: (s) => s.location.pathname });
+
   useEffect(() => setReady(true), []);
   useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
   return (
-    <header className="site-header">
-      <div className="container header-inner">
+    <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="header-inner">
         <Link to="/" aria-label={`${companyName} home`}>
           <Brand />
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
           {navigation.map((n) => (
-            <Link key={n.to} to={n.to} className={path === n.to ? "active" : ""}>
+            <Link
+              key={n.label}
+              to={n.to}
+              {...("hash" in n ? { hash: n.hash } : {})}
+              className={path === n.to && !("hash" in n) ? "active" : ""}
+            >
               {n.label}
             </Link>
           ))}
@@ -59,7 +76,7 @@ export function Header() {
           aria-controls="mobile-navigation"
           onClick={() => setOpen(!open)}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X size={20} /> : <Menu size={20} />}
         </button>
         {ready && (
           <span data-testid="app-ready" className="sr-only">
@@ -70,12 +87,22 @@ export function Header() {
       {open && (
         <nav id="mobile-navigation" className="mobile-nav" aria-label="Mobile navigation">
           {navigation.map((n) => (
-            <Link key={n.to} to={n.to}>
+            <Link
+              key={n.label}
+              to={n.to}
+              {...("hash" in n ? { hash: n.hash } : {})}
+              onClick={() => setOpen(false)}
+            >
               {n.label}
               <ArrowUpRight size={16} />
             </Link>
           ))}
-          <Link to="/contact" search={{ subject: "Request a Quote" }} className="button primary">
+          <Link
+            to="/contact"
+            search={{ subject: "Request a Quote" }}
+            className="button primary"
+            onClick={() => setOpen(false)}
+          >
             Request a Quote
           </Link>
         </nav>
@@ -83,6 +110,7 @@ export function Header() {
     </header>
   );
 }
+
 export function ClosingCTA() {
   return (
     <section className="closing-cta">
@@ -95,13 +123,14 @@ export function ClosingCTA() {
           </h2>
           <p>Parts, technical services or practical training. Let’s find your solution.</p>
         </div>
-        <Link to="/contact" className="button primary">
+        <Link to="/" hash="contact" className="button primary">
           Contact Our Team <ArrowUpRight size={18} />
         </Link>
       </div>
     </section>
   );
 }
+
 export function Footer() {
   return (
     <footer className="site-footer">
@@ -122,17 +151,25 @@ export function Footer() {
           <div>
             <h3>Explore</h3>
             {navigation.slice(1).map((n) => (
-              <Link key={n.to} to={n.to}>
+              <Link key={n.label} to={n.to} {...("hash" in n ? { hash: n.hash } : {})}>
                 {n.label}
               </Link>
             ))}
           </div>
           <div>
             <h3>Our expertise</h3>
-            <Link to="/services">Generator maintenance</Link>
-            <Link to="/services">Repair & diagnostics</Link>
-            <Link to="/services">Electromechanical services</Link>
-            <Link to="/training">Technical training</Link>
+            <Link to="/" hash="services">
+              Generator maintenance
+            </Link>
+            <Link to="/" hash="services">
+              Repair & diagnostics
+            </Link>
+            <Link to="/" hash="services">
+              Electromechanical services
+            </Link>
+            <Link to="/" hash="training">
+              Technical training
+            </Link>
           </div>
           <div>
             <h3>Start a conversation</h3>
@@ -141,7 +178,7 @@ export function Footer() {
               <br />
               and what you need.
             </p>
-            <Link to="/contact" className="text-link">
+            <Link to="/" hash="contact" className="text-link">
               Make an enquiry <ArrowRight size={16} />
             </Link>
             <p className="contact-placeholder">

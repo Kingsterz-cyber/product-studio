@@ -16,18 +16,22 @@ import workshop from "../assets/engineering-workshop.png.asset.json";
 import { categories, products } from "../lib/catalog";
 import { pageHead, services } from "../lib/site";
 import { ProductCard } from "../components/product-card";
-import { ClosingCTA } from "../components/site-layout";
+import { SocialProof } from "../components/social-proof";
+import { ContactExperience } from "../components/contact-experience";
+
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
-      "Powering Performance Through Engineering",
-      "Explore generator parts, electromechanical services and practical technical training.",
+      "Power Built Beyond the Standard",
+      "Explore generator parts, electromechanical services and practical technical training with Attestar.",
     ),
   component: Home,
 });
+
 function Home() {
   const [query, setQuery] = useState("");
   const navigate = useNavigate();
+
   return (
     <>
       <section className="hero">
@@ -41,31 +45,31 @@ function Home() {
         />
         <div className="hero-shade" />
         <div className="container hero-content">
-          <span className="eyebrow gold">ENGINEERED FOR WHAT'S NEXT</span>
-          <h1>
-            Powering
+          <span className="eyebrow gold">ATTESTAR POWER SYSTEMS</span>
+          <h1 className="display">
+            Power Built
             <br />
-            Performance
+            <span>Beyond The</span>
             <br />
-            Through <span>Engineering.</span>
+            Standard.
           </h1>
           <p>
-            Reliable generator components. Expert electromechanical solutions. Practical knowledge.
-            Everything your power system needs to perform.
+            Generator components, electromechanical solutions and practical technical knowledge.
+            Everything starts with a clearer understanding of your power system.
           </p>
           <div className="hero-buttons">
             <Link to="/products" className="button primary">
-              Explore Products <ArrowUpRight size={18} />
+              Explore Products <ArrowRight size={18} />
             </Link>
-            <Link to="/services" className="button outline">
-              Discover Our Services <ArrowRight size={17} />
+            <Link to="/contact" className="button outline">
+              Contact Engineering <ArrowUpRight size={17} />
             </Link>
           </div>
-          <a href="#introduction" className="hero-explore">
+          <a href="#about" className="hero-explore">
             <span className="scroll-circle">
               <ChevronDown size={16} />
-            </span>{" "}
-            ENGINEERING WITHOUT COMPROMISE
+            </span>
+            DISCOVER THE ATTESTAR APPROACH
           </a>
         </div>
         <div className="hero-caption">
@@ -74,6 +78,7 @@ function Home() {
           <span className="image-credit">Supplied studio imagery</span>
         </div>
       </section>
+
       <div className="capability-strip">
         <div className="container">
           <span>
@@ -90,7 +95,8 @@ function Home() {
           </span>
         </div>
       </div>
-      <section id="introduction" className="section intro-section">
+
+      <section id="about" className="section intro-section">
         <div className="container intro-grid">
           <div className="intro-visual">
             <img
@@ -104,11 +110,11 @@ function Home() {
             <span className="photo-credit">Representative imagery · not company facilities</span>
           </div>
           <div className="intro-copy">
-            <span className="eyebrow">PRECISION. PURPOSE. PERFORMANCE.</span>
+            <span className="eyebrow">ABOUT ATTESTAR</span>
             <h2>
               Engineering expertise.
               <br />
-              Reliable power solutions.
+              <em>Reliable power solutions.</em>
             </h2>
             <p>
               Power is more than a machine. It’s the right component, the right expertise and the
@@ -129,12 +135,13 @@ function Home() {
                 03 <strong>Practical knowledge</strong>
               </span>
             </div>
-            <Link to="/about" className="text-link">
-              Get to know our approach <ArrowUpRight size={17} />
-            </Link>
+            <a href="#services" className="text-link">
+              Explore our connected approach <ArrowUpRight size={17} />
+            </a>
           </div>
         </div>
       </section>
+
       <section className="section category-section">
         <div className="container">
           <div className="section-heading">
@@ -143,7 +150,7 @@ function Home() {
               <h2>
                 The components behind
                 <br />
-                reliable power.
+                <em>reliable power.</em>
               </h2>
             </div>
             <div>
@@ -158,12 +165,23 @@ function Home() {
             </div>
           </div>
           <div className="category-grid">
-            {categories.map((c, i) => (
-              <Link key={c.id} to="/products" search={{ category: c.id }} className="category-card">
-                <span className="category-index">0{i + 1}</span>
+            {categories.map((category, index) => (
+              <Link
+                key={category.id}
+                to="/products"
+                search={{ category: category.id }}
+                className="category-card"
+              >
+                <span className="category-index numeric">0{index + 1}</span>
                 <div className="category-image">
-                  {c.image ? (
-                    <img src={c.image} alt={c.name} width={260} height={180} loading="lazy" />
+                  {category.image ? (
+                    <img
+                      src={category.image}
+                      alt={category.name}
+                      width={260}
+                      height={180}
+                      loading="lazy"
+                    />
                   ) : (
                     <div className="missing-category">
                       <Waves size={47} strokeWidth={1} />
@@ -172,15 +190,16 @@ function Home() {
                   )}
                 </div>
                 <div className="category-title">
-                  <h3>{c.name}</h3>
+                  <h3>{category.name}</h3>
                   <ArrowUpRight size={19} />
                 </div>
-                <p>{c.description}</p>
+                <p>{category.description}</p>
               </Link>
             ))}
           </div>
         </div>
       </section>
+
       <section className="section featured-section">
         <div className="container">
           <div className="section-heading">
@@ -189,7 +208,7 @@ function Home() {
               <h2>
                 Essential parts.
                 <br />
-                Trusted performance.
+                <em>Clearly presented.</em>
               </h2>
             </div>
             <Link to="/products" className="button light-outline">
@@ -198,7 +217,7 @@ function Home() {
           </div>
           <div className="product-grid featured-grid">
             {[products[0], products[27], products[15], products[2]].map(
-              (p) => p && <ProductCard key={p.id} product={p} />,
+              (product) => product && <ProductCard key={product.id} product={product} />,
             )}
           </div>
           <p className="catalog-note">
@@ -207,6 +226,7 @@ function Home() {
           </p>
         </div>
       </section>
+
       <section className="part-search-section">
         <div className="container part-search-inner">
           <div>
@@ -215,8 +235,8 @@ function Home() {
             <p>Search by product name, category, brand or part number.</p>
           </div>
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
+            onSubmit={(event) => {
+              event.preventDefault();
               void navigate({ to: "/products", search: { q: query.trim().slice(0, 200) } });
             }}
           >
@@ -226,7 +246,7 @@ function Home() {
                 aria-label="Search components or part numbers"
                 maxLength={200}
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(event) => setQuery(event.target.value)}
                 placeholder="Enter a part number or product name"
               />
               <button className="button primary" type="submit">
@@ -248,7 +268,8 @@ function Home() {
           </form>
         </div>
       </section>
-      <section className="section services-section">
+
+      <section id="services" className="section services-section">
         <div className="container">
           <div className="section-heading">
             <div>
@@ -256,11 +277,11 @@ function Home() {
               <h2>
                 Technical expertise that
                 <br />
-                keeps systems running.
+                <em>keeps systems running.</em>
               </h2>
             </div>
             <Link to="/services" className="text-link">
-              Discover our services <ArrowUpRight size={17} />
+              View service details <ArrowUpRight size={17} />
             </Link>
           </div>
           <div className="services-home-grid">
@@ -275,12 +296,12 @@ function Home() {
               <span className="photo-credit">Representative engineering imagery</span>
             </div>
             <div className="service-list">
-              {services.map((s, i) => (
-                <Link to="/services" hash={`service-${i}`} key={s.title}>
-                  <span className="service-number">0{i + 1}</span>
+              {services.map((service, index) => (
+                <Link to="/services" hash={`service-${index}`} key={service.title}>
+                  <span className="service-number numeric">0{index + 1}</span>
                   <div>
-                    <h3>{s.title}</h3>
-                    <p>{s.description}</p>
+                    <h3>{service.title}</h3>
+                    <p>{service.description}</p>
                   </div>
                   <ArrowUpRight size={21} />
                 </Link>
@@ -289,7 +310,8 @@ function Home() {
           </div>
         </div>
       </section>
-      <section className="training-promo">
+
+      <section id="training" className="training-promo">
         <img
           src={workshop.url}
           alt="Representative practical engineering learning environment"
@@ -309,13 +331,18 @@ function Home() {
             Get closer to the systems you work with. Explore practical training in generator
             systems, diesel engines and maintenance.
           </p>
-          <Link to="/training" className="button primary">
-            Explore Technical Training <ArrowUpRight size={18} />
+          <Link
+            to="/contact"
+            search={{ subject: "Technical training" }}
+            className="button primary"
+          >
+            Enquire About Training <ArrowUpRight size={18} />
           </Link>
           <span className="training-caption">HANDS-ON THINKING. REAL-WORLD UNDERSTANDING.</span>
           <small>Representative imagery · training details on enquiry</small>
         </div>
       </section>
+
       <section className="section strengths-section">
         <div className="container">
           <div className="section-heading">
@@ -324,7 +351,7 @@ function Home() {
               <h2>
                 Built around reliability.
                 <br />
-                Driven by technical expertise.
+                <em>Driven by technical expertise.</em>
               </h2>
             </div>
             <p>
@@ -355,17 +382,19 @@ function Home() {
                 title: "Clear & considered",
                 text: "Confirm the specifications and compatibility before choosing a part.",
               },
-            ].map((s) => (
-              <div key={s.title}>
-                <s.icon size={25} strokeWidth={1.4} />
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+            ].map((strength) => (
+              <div key={strength.title}>
+                <strength.icon size={25} strokeWidth={1.4} />
+                <h3>{strength.title}</h3>
+                <p>{strength.text}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
-      <ClosingCTA />
+
+      <SocialProof />
+      <ContactExperience showSupport />
     </>
   );
 }
