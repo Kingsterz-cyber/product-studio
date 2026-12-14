@@ -2,47 +2,32 @@ import { useMemo, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { useMutation } from "@tanstack/react-query";
 import {
-  Activity,
-  ArrowDown,
   ArrowUpRight,
   CheckCircle2,
   Cog,
   GraduationCap,
+  MessageCircle,
   MessageSquare,
-  Search,
   Wrench,
 } from "lucide-react";
 import { contactSchema } from "../lib/contact-schema";
 import { submitContact } from "../lib/contact.functions";
+import { generalWhatsAppUrl, whatsappDisplay } from "../lib/whatsapp";
 
 const topics = [
   {
-    name: "Component quote",
+    name: "Spare parts quote",
     icon: Cog,
     title: "Find the right component.",
     text: "Share a part number, brand, product name or equipment model for a component enquiry.",
     prompt: "Include the part number and equipment model if you know them.",
   },
   {
-    name: "Part identification",
-    icon: Search,
-    title: "Identify an unknown part.",
-    text: "Describe the component and where it sits in your system. The form saves your written enquiry.",
-    prompt: "Describe the part, its markings and the equipment it belongs to.",
-  },
-  {
-    name: "Maintenance & repair",
+    name: "Electromechanical service",
     icon: Wrench,
-    title: "Discuss maintenance or repair.",
-    text: "Tell us about the equipment, its current condition and the support you are looking for.",
+    title: "Discuss your power system.",
+    text: "Tell us about the equipment, its current condition and the service support you need.",
     prompt: "Include the generator model, symptoms and recent maintenance history.",
-  },
-  {
-    name: "Diagnostics",
-    icon: Activity,
-    title: "Start with the symptoms.",
-    text: "Outline what changed, when the issue occurs and any warnings or observations.",
-    prompt: "Describe when the fault occurs and anything you have already checked.",
   },
   {
     name: "Technical training",
@@ -60,55 +45,7 @@ const topics = [
   },
 ] as const;
 
-export function SupportOptions({ onSelect }: { onSelect: (topic: string) => void }) {
-  return (
-    <section className="support-section section" aria-labelledby="support-title">
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">CHOOSE YOUR STARTING POINT</span>
-            <h2 id="support-title">
-              Six ways to start
-              <br />
-              the right conversation.
-            </h2>
-          </div>
-          <p>Select a support option to route your enquiry and prepare the form.</p>
-        </div>
-        <div className="support-grid">
-          {topics.map((topic, index) => (
-            <button
-              type="button"
-              className="support-card"
-              key={topic.name}
-              onClick={() => onSelect(topic.name)}
-            >
-              <span className="support-card-topline">
-                <span className="support-icon">
-                  <topic.icon size={22} strokeWidth={1.5} />
-                </span>
-                <span className="numeric">0{index + 1}</span>
-              </span>
-              <h3>{topic.name}</h3>
-              <p>{topic.text}</p>
-              <span className="support-action">
-                Start enquiry <ArrowDown size={15} />
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function ContactExperience({
-  initialSubject = "General enquiry",
-  showSupport = false,
-}: {
-  initialSubject?: string;
-  showSupport?: boolean;
-}) {
+export function ContactExperience({ initialSubject = "General enquiry" }: { initialSubject?: string }) {
   const [subject, setSubject] = useState(initialSubject || "General enquiry");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const submit = useServerFn(submitContact);
@@ -117,35 +54,44 @@ export function ContactExperience({
     const normalized = subject.toLowerCase();
     return (
       topics.find((topic) => normalized.includes(topic.name.toLowerCase())) ??
-      (normalized.includes("quote")
+      (normalized.includes("quote") || normalized.includes("part") || normalized.includes("component")
         ? topics[0]
         : normalized.includes("training")
-          ? topics[4]
+          ? topics[2]
           : normalized.includes("service") || normalized.includes("repair")
-            ? topics[2]
-            : topics[5])
+            ? topics[1]
+            : topics[3])!
     );
   }, [subject]);
 
-  const selectTopic = (topic: string) => {
-    setSubject(topic);
-    window.setTimeout(() => {
-      document.getElementById("enquiry-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 0);
-  };
-
   return (
-    <>
-      {showSupport && <SupportOptions onSelect={selectTopic} />}
-      <section id="contact" className="contact13-section section" aria-labelledby="contact-form-title">
-        <div className="container contact13-layout">
+    <section id="contact" className="contact13-section section" aria-labelledby="contact-form-title">
+      <div className="container">
+        <a
+          className="contact-whatsapp-banner"
+          href={generalWhatsAppUrl}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span className="whatsapp-banner-icon">
+            <MessageCircle size={23} />
+          </span>
+          <span>
+            <strong>Prefer WhatsApp?</strong>
+            <small>Start a direct conversation with Attestar at {whatsappDisplay}.</small>
+          </span>
+          <span className="whatsapp-banner-action">
+            Open WhatsApp <ArrowUpRight size={17} />
+          </span>
+        </a>
+        <div className="contact13-layout">
           <div className="contact-form-panel contact13-panel" id="enquiry-form">
             {mutation.data?.ok ? (
               <div role="status" className="success-state">
                 <CheckCircle2 size={45} />
                 <h2>Enquiry received.</h2>
                 <p>{mutation.data.message}</p>
-                <button className="button light-outline" onClick={() => mutation.reset()}>
+                <button type="button" className="button light-outline" onClick={() => mutation.reset()}>
                   Send another enquiry
                 </button>
               </div>
@@ -316,13 +262,10 @@ export function ContactExperience({
               <MessageSquare size={18} />
               <span>{activeTopic.prompt}</span>
             </div>
-            <small>
-              Contact details and response commitments have not been supplied. No response time is
-              promised here.
-            </small>
+            <small>Scope, final price and scheduling are confirmed during the conversation.</small>
           </aside>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

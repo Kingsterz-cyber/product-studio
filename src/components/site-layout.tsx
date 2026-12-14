@@ -2,6 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Menu, X, ArrowRight, Zap } from "lucide-react";
 import { companyName, companyDescriptor } from "../lib/site";
+import { generalWhatsAppUrl, whatsappDisplay } from "../lib/whatsapp";
 
 const navigation = [
   { to: "/", label: "Home" },
@@ -181,11 +182,14 @@ export function Footer() {
             <Link to="/" hash="contact" className="text-link">
               Make an enquiry <ArrowRight size={16} />
             </Link>
-            <p className="contact-placeholder">
-              Company contact details
-              <br />
-              to be supplied.
-            </p>
+            <a
+              href={generalWhatsAppUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="footer-whatsapp numeric"
+            >
+              WhatsApp {whatsappDisplay}
+            </a>
           </div>
         </div>
         <div className="footer-bottom">

@@ -3484,3 +3484,997 @@ p {
     margin-top: 0;
   }
 }
+
+/* Attestar precision redesign: six focused sections and the confirmed industrial palette. */
+:root {
+  --background: oklch(0.975143 0.012661 244.251);
+  --foreground: oklch(0.365013 0.060367 236.363);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.593602 0.077859 230.222);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.926726 0.031753 233.301);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 0.025 233.3);
+  --muted-foreground: oklch(0.48 0.045 236.36);
+  --accent: var(--primary);
+  --accent-foreground: oklch(1 0 0);
+  --border: oklch(0.86 0.035 233.3);
+  --input: var(--border);
+  --ring: var(--primary);
+  --industrial: oklch(0.365013 0.060367 236.363);
+  --silver: oklch(0.926726 0.031753 233.301);
+  --gold: var(--primary);
+  --surface: oklch(0.29 0.052 236.363);
+  --ink: var(--industrial);
+  --glass-bg: oklch(1 0 0 / 0.72);
+  --glass-border: oklch(0.593602 0.077859 230.222 / 0.2);
+  --glass-dark-bg: oklch(1 0 0 / 0.065);
+  --glass-dark-border: oklch(0.926726 0.031753 233.301 / 0.22);
+  --shadow-soft: 0 20px 55px oklch(0.365013 0.060367 236.363 / 0.12);
+  --shadow-gold: 0 14px 34px oklch(0.593602 0.077859 230.222 / 0.26);
+}
+
+::selection {
+  color: var(--primary-foreground);
+  background: var(--primary);
+}
+
+body {
+  background: var(--background);
+}
+
+h2 em,
+.intro-copy h2 em {
+  color: var(--primary);
+}
+
+.eyebrow {
+  color: var(--primary);
+}
+
+.eyebrow::before {
+  background: var(--primary);
+}
+
+.button.primary {
+  color: var(--primary-foreground);
+  background: var(--primary);
+  box-shadow: 0 8px 22px oklch(0.593602 0.077859 230.222 / 0.16);
+}
+
+.button.primary:hover {
+  color: var(--primary-foreground);
+  background: var(--industrial);
+  box-shadow: var(--shadow-gold);
+}
+
+.button.outline {
+  color: oklch(1 0 0);
+  border-color: var(--glass-dark-border);
+  background: var(--glass-dark-bg);
+}
+
+.button.outline:hover {
+  color: var(--industrial);
+  background: var(--silver);
+}
+
+.button.light-outline {
+  color: var(--foreground);
+  border-color: var(--glass-border);
+  background: var(--glass-bg);
+}
+
+/* Optically centered floating navigation without decorative link lines. */
+.site-header {
+  inset: 16px 0 auto;
+}
+
+.header-inner,
+.site-header.is-scrolled .header-inner,
+.site-header:has(.mobile-nav) .header-inner {
+  position: relative;
+  width: min(1240px, calc(100% - 48px));
+  height: 68px;
+  margin-inline: auto;
+  padding-inline: 24px;
+  border: 1px solid var(--glass-dark-border);
+  background: oklch(0.29 0.052 236.363 / 0.88);
+  backdrop-filter: blur(20px) saturate(130%);
+  box-shadow: 0 12px 40px oklch(0.2 0.04 236.363 / 0.22);
+}
+
+.desktop-nav {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 27px;
+  white-space: nowrap;
+}
+
+.desktop-nav a {
+  color: var(--silver);
+  font-size: 12px;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+  color: oklch(1 0 0);
+}
+
+.desktop-nav a::after,
+.desktop-nav a.active::after,
+.technical-line {
+  display: none;
+  content: none;
+}
+
+.brand-mark {
+  color: var(--silver);
+  border-color: color-mix(in oklab, var(--primary) 70%, transparent);
+  background: color-mix(in oklab, var(--primary) 22%, transparent);
+}
+
+.brand-dot {
+  color: var(--silver);
+}
+
+.header-quote {
+  margin-left: auto;
+}
+
+.mobile-nav {
+  margin: 12px auto 0;
+  background: oklch(0.29 0.052 236.363 / 0.96);
+}
+
+/* Supplied hero image, with the new teal and ice-blue treatment. */
+.hero {
+  min-height: 760px;
+  background: var(--industrial);
+}
+
+.hero-shade {
+  background:
+    radial-gradient(circle at 72% 24%, transparent, color-mix(in oklab, var(--industrial) 24%, transparent) 58%),
+    linear-gradient(90deg, var(--industrial) 0%, color-mix(in oklab, var(--industrial) 96%, transparent) 28%, color-mix(in oklab, var(--industrial) 42%, transparent) 56%, transparent 82%),
+    linear-gradient(0deg, var(--industrial), transparent 20%);
+}
+
+.hero .eyebrow.gold,
+.training-home .eyebrow.gold,
+.responder-card .eyebrow.gold {
+  color: var(--silver);
+}
+
+.hero h1 span {
+  color: var(--silver);
+}
+
+.hero p,
+.hero-explore {
+  color: var(--silver);
+}
+
+.scroll-circle {
+  border-color: var(--glass-dark-border);
+}
+
+/* One searchable product hub instead of duplicate range and featured sections. */
+.parts-hub-section {
+  scroll-margin-top: 86px;
+  background: var(--background);
+}
+
+.parts-hub-controls {
+  padding: 18px;
+  margin-bottom: 24px;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 36px oklch(0.365013 0.060367 236.363 / 0.07);
+}
+
+.hub-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 17px;
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: var(--card);
+}
+
+.hub-search:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 14%, transparent);
+}
+
+.hub-search input {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 0;
+  color: var(--foreground);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 14px;
+}
+
+.hub-search input::placeholder {
+  color: var(--muted-foreground);
+}
+
+.hub-search button {
+  padding: 8px;
+  color: var(--primary);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.hub-category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.hub-category-pills button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  color: var(--muted-foreground);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 12px;
+  transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.hub-category-pills button:hover {
+  color: var(--foreground);
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.hub-category-pills button.selected {
+  color: var(--primary-foreground);
+  border-color: var(--industrial);
+  background: var(--industrial);
+}
+
+.hub-category-pills button span {
+  font-family: var(--font-numeric);
+  font-size: 10px;
+  opacity: 0.75;
+}
+
+.hub-results-line,
+.parts-hub-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.hub-results-line {
+  margin: 0 2px 24px;
+}
+
+.hub-results-line p {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.hub-results-line strong {
+  color: var(--foreground);
+  font-family: var(--font-numeric);
+}
+
+.parts-hub-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.parts-hub-footer {
+  align-items: flex-start;
+  margin-top: 28px;
+}
+
+.parts-hub-footer p {
+  max-width: 760px;
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.parts-hub-footer .button {
+  flex-shrink: 0;
+  min-height: 44px;
+  padding: 11px 17px;
+  font-size: 11px;
+}
+
+.hub-empty {
+  padding: 50px 24px;
+}
+
+/* Supplied part photos remain fully visible, with price and Buy side by side. */
+.product-card {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-bg);
+  box-shadow: 0 10px 30px oklch(0.365013 0.060367 236.363 / 0.07);
+}
+
+.product-card:hover {
+  border-color: color-mix(in oklab, var(--primary) 50%, transparent);
+  box-shadow: var(--shadow-soft);
+}
+
+.product-image {
+  width: 100%;
+  aspect-ratio: 1.12;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--background);
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+.product-card:hover .product-image {
+  background: var(--secondary);
+}
+
+.product-badge {
+  color: var(--foreground);
+  background: oklch(1 0 0 / 0.86);
+}
+
+.image-arrow {
+  color: var(--foreground);
+  background: oklch(1 0 0 / 0.86);
+}
+
+.product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 12px 12px;
+}
+
+.product-info > p {
+  flex: 1;
+  min-height: 44px;
+  color: var(--muted-foreground);
+}
+
+.part-pill {
+  color: var(--primary-foreground);
+  background: var(--industrial);
+}
+
+.product-purchase {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.product-price {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.product-price strong {
+  color: var(--foreground);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+
+.product-price span {
+  color: var(--muted-foreground);
+  font-size: 9px;
+}
+
+.product-order {
+  min-height: 43px;
+  flex-shrink: 0;
+  gap: 7px;
+  padding: 11px 15px;
+  border-radius: 13px;
+  font-size: 12px;
+}
+
+/* Six locally built service cards with restrained, accessible motion. */
+.services-cards-section {
+  scroll-margin-top: 86px;
+  background: var(--card);
+}
+
+.services-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-option-card {
+  display: flex;
+  min-height: 290px;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid var(--glass-border);
+  border-radius: 22px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px oklch(0.365013 0.060367 236.363 / 0.055);
+  animation: service-card-in 0.55s both ease-out;
+  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.service-option-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-soft);
+}
+
+.service-option-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.service-option-icon {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  color: var(--silver);
+  border-radius: 14px;
+  background: var(--industrial);
+  transition: transform 0.3s, background 0.3s;
+}
+
+.service-option-card:hover .service-option-icon {
+  transform: rotate(-7deg) scale(1.06);
+  background: var(--primary);
+}
+
+.service-option-card h3 {
+  margin-bottom: 11px;
+  font-size: 23px;
+  line-height: 1.2;
+}
+
+.service-option-card > p {
+  flex: 1;
+  margin-bottom: 22px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+
+.service-option-action {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.service-option-action:hover {
+  color: var(--industrial);
+}
+
+@keyframes service-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Training and About carry the content without repeated generated workshop photos. */
+.training-home {
+  scroll-margin-top: 86px;
+  color: var(--primary-foreground);
+  background:
+    radial-gradient(circle at 85% 15%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 34%),
+    var(--industrial);
+}
+
+.training-home-grid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.training-home h2 {
+  margin-bottom: 24px;
+  font-size: clamp(42px, 5vw, 64px);
+}
+
+.training-home h2 span {
+  color: var(--silver);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.training-home p {
+  max-width: 540px;
+  margin-bottom: 30px;
+  color: var(--silver);
+  font-size: 14px;
+}
+
+.training-topic-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--glass-dark-border);
+}
+
+.training-topic-list li {
+  display: grid;
+  grid-template-columns: 42px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 22px 4px;
+  border-bottom: 1px solid var(--glass-dark-border);
+}
+
+.training-topic-list li > span {
+  color: var(--silver);
+  font-size: 11px;
+}
+
+.training-topic-list strong {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.training-topic-list svg {
+  color: var(--silver);
+}
+
+.about-home {
+  scroll-margin-top: 86px;
+  background: var(--background);
+}
+
+.about-home-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  padding: 50px;
+  border: 1px solid var(--glass-border);
+  border-radius: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--shadow-soft);
+}
+
+.about-home-panel h2 {
+  margin: 0;
+  font-size: clamp(38px, 4vw, 52px);
+}
+
+.about-home-copy > p {
+  margin-top: 0;
+  color: var(--muted-foreground);
+}
+
+.about-home-principles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 25px 0 28px;
+}
+
+.about-home-principles span {
+  padding: 8px 12px;
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--secondary);
+  font-size: 11px;
+}
+
+/* Direct WhatsApp access above the validated formal enquiry. */
+.contact13-section {
+  scroll-margin-top: 86px;
+  background: var(--secondary);
+}
+
+.contact-whatsapp-banner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  margin-bottom: 24px;
+  color: var(--primary-foreground);
+  border: 1px solid var(--glass-dark-border);
+  border-radius: 20px;
+  background: var(--industrial);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.contact-whatsapp-banner:hover {
+  transform: translateY(-2px);
+  background: var(--surface);
+}
+
+.whatsapp-banner-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  place-items: center;
+  color: var(--industrial);
+  border-radius: 13px;
+  background: var(--silver);
+}
+
+.contact-whatsapp-banner > span:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-whatsapp-banner strong {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.contact-whatsapp-banner small {
+  color: var(--silver);
+  font-size: 11px;
+}
+
+.whatsapp-banner-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--silver);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.contact13-panel {
+  background: var(--glass-bg);
+}
+
+.topic-picker button.selected,
+.topic-picker button:hover {
+  color: var(--primary-foreground);
+  background: var(--industrial);
+}
+
+.form-field input,
+.form-field textarea {
+  background: var(--card);
+}
+
+.responder-card {
+  background:
+    radial-gradient(circle at 90% 5%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 38%),
+    var(--industrial);
+}
+
+.responder-status > span {
+  background: var(--silver);
+  box-shadow: 0 0 0 5px color-mix(in oklab, var(--silver) 12%, transparent);
+}
+
+.responder-icon,
+.responder-prompt svg {
+  color: var(--silver);
+}
+
+.footer-whatsapp {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--silver);
+  font-size: 12px;
+}
+
+.footer-whatsapp:hover {
+  color: var(--primary-foreground);
+}
+
+/* Product details and standalone content use the same ordering language. */
+.detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: var(--background);
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  max-height: 550px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.detail-price {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 22px 0;
+}
+
+.detail-price strong {
+  color: var(--primary);
+  font-size: 30px;
+  letter-spacing: -0.04em;
+}
+
+.detail-price span {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.detail-order-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.detail-order-actions .button {
+  min-height: 46px;
+  padding: 12px 17px;
+  font-size: 11px;
+}
+
+.training-page-principle {
+  display: flex;
+  min-height: 280px;
+  flex-direction: column;
+  justify-content: center;
+  padding: 36px;
+  color: var(--primary-foreground);
+  border-radius: 24px;
+  background: var(--industrial);
+  box-shadow: var(--shadow-soft);
+}
+
+.training-page-principle > span {
+  color: var(--silver);
+  font-family: var(--font-numeric);
+  font-size: 54px;
+  line-height: 1;
+}
+
+.training-page-principle h3 {
+  margin: 24px 0 10px;
+  font-size: 30px;
+}
+
+.training-page-principle p {
+  margin: 0;
+  color: var(--silver);
+  font-size: 13px;
+}
+
+@media (max-width: 1200px) {
+  .parts-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1100px) {
+  .desktop-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: grid;
+  }
+
+  .header-quote {
+    margin-left: auto;
+  }
+
+  .training-home-grid {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 850px) {
+  .services-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .training-home-grid,
+  .about-home-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .training-home-grid {
+    gap: 45px;
+  }
+
+  .about-home-panel {
+    gap: 30px;
+    padding: 36px;
+  }
+
+  .parts-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .parts-hub-footer {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-inner,
+  .site-header.is-scrolled .header-inner,
+  .site-header:has(.mobile-nav) .header-inner {
+    width: calc(100% - 24px);
+    height: 64px;
+    padding-inline: 14px;
+  }
+
+  .header-quote {
+    display: none;
+  }
+
+  .menu-toggle {
+    margin-left: auto;
+  }
+
+  .mobile-nav {
+    width: calc(100% - 24px);
+  }
+
+  .hero {
+    min-height: 790px;
+  }
+
+  .hero-content {
+    padding-top: 130px;
+  }
+
+  .hero-photo {
+    left: -60%;
+    width: 160%;
+    height: 440px;
+  }
+
+  .hero-explore {
+    margin-top: 270px;
+  }
+
+  .parts-hub-controls {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .hub-category-pills {
+    flex-wrap: nowrap;
+    padding-bottom: 5px;
+    overflow-x: auto;
+  }
+
+  .hub-category-pills button {
+    flex-shrink: 0;
+  }
+
+  .hub-results-line {
+    align-items: flex-start;
+  }
+
+  .hub-results-line .text-link {
+    font-size: 11px;
+  }
+
+  .product-purchase {
+    gap: 8px;
+  }
+
+  .product-price strong {
+    font-size: 16px;
+  }
+
+  .product-order {
+    padding-inline: 13px;
+  }
+
+  .training-home h2 {
+    font-size: 42px;
+  }
+
+  .training-topic-list strong {
+    font-size: 17px;
+  }
+
+  .about-home-panel {
+    padding: 26px;
+    border-radius: 22px;
+  }
+
+  .contact-whatsapp-banner {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .whatsapp-banner-action {
+    display: none;
+  }
+
+  .contact-whatsapp-banner strong {
+    font-size: 18px;
+  }
+
+  .detail-order-actions {
+    flex-direction: column;
+  }
+
+  .detail-order-actions .button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 420px) {
+  .parts-hub-grid,
+  .services-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-info h3 {
+    font-size: 23px;
+  }
+
+  .product-price strong {
+    font-size: 19px;
+  }
+
+  .product-order {
+    padding-inline: 18px;
+  }
+
+  .service-option-card {
+    min-height: 0;
+  }
+}
+

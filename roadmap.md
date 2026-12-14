@@ -1,13 +1,13 @@
 # Website roadmap
-- [x] Design foundation and homepage
-- [x] Supplied product catalog, search, filters and detail pages
+- [x] Design foundation and supplied product catalogue
 - [x] Services, training, about and validated contact enquiries
-- [x] Desktop, tablet and mobile quality checks
 - [x] Confirmed company name: Attestar
-- [x] Apply cinematic uploaded hero direction and new editorial typography
-- [x] Move Services, Training, About and Contact navigation onto the landing page
-- [x] Redesign product and content cards with glassmorphism
-- [x] Add six support options, editorial pull-quote grid and topic-routed contact form
-- [x] Verify desktop/mobile layouts and enquiry flow
+- [x] Apply cinematic hero, editorial typography and glass navigation
+- [ ] Implement the six-section precision redesign and new industrial palette
+- [ ] Merge homepage product areas into one searchable procurement hub
+- [ ] Add indicative RWF prices and product-specific WhatsApp ordering
+- [ ] Replace service list with six animated service cards
+- [ ] Verify desktop/mobile layouts, ordering links, tests and enquiry flow
 - [ ] Install official React Bits Pro blocks when a license key is available (local adaptations in use)
-- [ ] Real company contact information (awaiting owner)
+- [ ] Replace indicative prices with confirmed catalogue prices (awaiting owner)
+- [ ] Remaining company contact information beyond WhatsApp (awaiting owner)

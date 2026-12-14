@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { products, filterProducts, categories } from "../lib/catalog";
 import { contactSchema } from "../lib/contact-schema";
+import { formatRWF, productWhatsAppUrl, whatsappNumber } from "../lib/whatsapp";
 describe("Supplied product search", () => {
   it("finds the supplied Donaldson part number", () => {
     expect(filterProducts("P555095").map((p) => p.part)).toEqual(["P555095"]);
@@ -22,6 +23,28 @@ describe("Supplied product search", () => {
     expect(filterProducts("", "cooling")).toEqual([]);
   });
 });
+describe("Indicative WhatsApp ordering", () => {
+  it("uses the confirmed Attestar WhatsApp recipient", () => {
+    expect(whatsappNumber).toBe("250788527301");
+  });
+  it("formats the Donaldson indicative price in RWF", () => {
+    expect(products[0]?.priceRWF).toBe(45000);
+    expect(formatRWF(products[0]?.priceRWF ?? 0)).toBe("45,000 RWF");
+  });
+  it("includes the product, part number and indicative price in the order message", () => {
+    const product = products[0];
+    expect(product).toBeDefined();
+    if (!product) return;
+    const url = new URL(productWhatsAppUrl(product));
+    expect(url.origin + url.pathname).toBe("https://wa.me/250788527301");
+    const message = url.searchParams.get("text") ?? "";
+    expect(message).toContain("Product: Donaldson Fuel Filter");
+    expect(message).toContain("Part No: P555095");
+    expect(message).toContain("Indicative price: 45,000 RWF");
+    expect(message).toContain("Please confirm availability, final price and compatibility.");
+  });
+});
+
 describe("Enquiry validation", () => {
   const valid = {
     name: "Test Customer",

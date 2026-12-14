@@ -89,8 +89,9 @@ export type Product = {
   image: string;
   source: string;
   provisional: boolean;
+  priceRWF: number;
 };
-export const products: Product[] = [
+const suppliedProducts: Omit<Product, "priceRWF">[] = [
   {
     id: "part-00",
     name: "Donaldson Fuel Filter",
@@ -412,6 +413,47 @@ export const products: Product[] = [
     provisional: false,
   },
 ];
+
+// Owner-approved display placeholders, not confirmed selling prices.
+const indicativePrices: Record<string, number> = {
+  "part-00": 45000,
+  "part-01": 68000,
+  "part-02": 35000,
+  "part-03": 42000,
+  "part-04": 620000,
+  "part-05": 32000,
+  "part-06": 185000,
+  "part-07": 75000,
+  "part-08": 48000,
+  "part-09": 36000,
+  "part-10": 39000,
+  "part-11": 95000,
+  "part-12": 34000,
+  "part-13": 85000,
+  "part-14": 32000,
+  "part-15": 285000,
+  "part-16": 165000,
+  "part-17": 120000,
+  "part-18": 240000,
+  "part-19": 72000,
+  "part-20": 52000,
+  "part-21": 195000,
+  "part-22": 88000,
+  "part-23": 420000,
+  "part-24": 110000,
+  "part-25": 260000,
+  "part-26": 145000,
+  "part-27": 210000,
+  "part-28": 65000,
+  "part-29": 28000,
+  "part-30": 38000,
+};
+
+export const products: Product[] = suppliedProducts.map((product) => ({
+  ...product,
+  priceRWF: indicativePrices[product.id] ?? 45000,
+}));
+
 export function filterProducts(query: string, category = "", brand = "") {
   const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   return products.filter(

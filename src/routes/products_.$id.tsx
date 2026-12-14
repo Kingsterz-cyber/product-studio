@@ -1,8 +1,10 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowLeft, Info } from "lucide-react";
+import { ArrowUpRight, ArrowLeft, Info, MessageCircle } from "lucide-react";
 import { products, categoryName } from "../lib/catalog";
 import { ProductCard } from "../components/product-card";
 import { pageHead } from "../lib/site";
+import { formatRWF, productWhatsAppUrl } from "../lib/whatsapp";
+
 export const Route = createFileRoute("/products_/$id")({
   loader: ({ params }) => {
     const product = products.find((p) => p.id === params.id);
@@ -12,7 +14,7 @@ export const Route = createFileRoute("/products_/$id")({
   head: ({ loaderData }) =>
     pageHead(
       loaderData?.name ?? "Product not found",
-      "Product information from the supplied generator component catalogue.",
+      "Product information, indicative pricing and WhatsApp ordering from the supplied generator component catalogue.",
     ),
   notFoundComponent: () => (
     <div className="container empty-state">
@@ -30,6 +32,7 @@ export const Route = createFileRoute("/products_/$id")({
   ),
   component: ProductDetail,
 });
+
 function ProductDetail() {
   const p = Route.useLoaderData();
   const related = products.filter((r) => r.category === p.category && r.id !== p.id).slice(0, 4);
@@ -49,6 +52,10 @@ function ProductDetail() {
             A component from the supplied product catalogue. Share your equipment details with our
             team to confirm the right specification for your application.
           </p>
+          <div className="detail-price">
+            <strong className="numeric">{formatRWF(p.priceRWF)}</strong>
+            <span>Indicative placeholder price</span>
+          </div>
           <dl>
             <div>
               <dt>Category</dt>
@@ -63,8 +70,8 @@ function ProductDetail() {
               <dd>{p.part || "To be confirmed"}</dd>
             </div>
             <div>
-              <dt>Availability & price</dt>
-              <dd>On enquiry</dd>
+              <dt>Availability</dt>
+              <dd>Confirm on WhatsApp</dd>
             </div>
           </dl>
           <div className="detail-notice">
@@ -73,17 +80,26 @@ function ProductDetail() {
               {p.provisional
                 ? "Descriptive name is provisional; the source image was unlabelled. "
                 : "Product name and identifiers are based on the supplied filename. "}
-              Technical specifications and compatibility require confirmation. No application
-              compatibility is asserted.
+              Final price, availability, specifications and compatibility require confirmation.
             </p>
           </div>
-          <Link
-            to="/contact"
-            search={{ subject: `Quote: ${p.name}${p.part ? ` (${p.part})` : ""}` }}
-            className="button primary"
-          >
-            Request a Quote <ArrowUpRight size={18} />
-          </Link>
+          <div className="detail-order-actions">
+            <a
+              href={productWhatsAppUrl(p)}
+              target="_blank"
+              rel="noreferrer"
+              className="button primary"
+            >
+              <MessageCircle size={18} /> Order on WhatsApp
+            </a>
+            <Link
+              to="/contact"
+              search={{ subject: `Quote: ${p.name}${p.part ? ` (${p.part})` : ""}` }}
+              className="button light-outline"
+            >
+              Request a Formal Quote <ArrowUpRight size={18} />
+            </Link>
+          </div>
         </div>
       </div>
       <section className="detail-related">

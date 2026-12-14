@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { categoryName, type Product } from "../lib/catalog";
+import { formatRWF, productWhatsAppUrl } from "../lib/whatsapp";
 
 export function ProductCard({ product: p }: { product: Product }) {
   return (
@@ -27,22 +28,23 @@ export function ProductCard({ product: p }: { product: Product }) {
           {p.part && <span className="part-pill numeric">{p.part}</span>}
         </div>
         <p>
-          {p.brand ? `${p.brand} · ` : ""}Generator component. Specifications and compatibility on
-          enquiry.
+          {p.brand ? `${p.brand} · ` : ""}Specifications and compatibility confirmed before ordering.
         </p>
-        <div className="product-meta">
-          <span>{p.provisional ? "Provisional name" : "Catalogue listed"}</span>
-          <Link to="/products/$id" params={{ id: p.id }}>
-            Details <ArrowRight size={13} />
-          </Link>
+        <div className="product-purchase">
+          <div className="product-price">
+            <strong className="numeric">{formatRWF(p.priceRWF)}</strong>
+            <span>Indicative price</span>
+          </div>
+          <a
+            href={productWhatsAppUrl(p)}
+            target="_blank"
+            rel="noreferrer"
+            className="button primary product-order"
+            aria-label={`Order ${p.name} on WhatsApp`}
+          >
+            <MessageCircle size={17} /> Buy
+          </a>
         </div>
-        <Link
-          to="/contact"
-          search={{ subject: `Quote: ${p.name}${p.part ? ` (${p.part})` : ""}` }}
-          className="button primary product-quote"
-        >
-          Request a Quote <ArrowUpRight size={15} />
-        </Link>
       </div>
     </article>
   );

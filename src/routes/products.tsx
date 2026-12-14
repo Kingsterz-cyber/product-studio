@@ -182,7 +182,8 @@ function Products() {
             )}
             <p className="catalog-note">
               Images are from your supplied archive. Descriptive names for unlabelled images are
-              provisional. Prices, availability and compatibility are not yet verified.
+              provisional. RWF amounts are indicative placeholder prices; final price, availability
+              and compatibility are confirmed before ordering.
             </p>
           </div>
         </div>

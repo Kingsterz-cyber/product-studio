@@ -3,7 +3,6 @@ import { ArrowUpRight, BookOpen, Wrench, Zap, Cog, Search } from "lucide-react";
 import { PageIntro } from "../components/page-intro";
 import { ClosingCTA } from "../components/site-layout";
 import { pageHead, trainingAreas } from "../lib/site";
-import workshop from "../assets/engineering-workshop.png.asset.json";
 export const Route = createFileRoute("/training")({
   head: () =>
     pageHead(
