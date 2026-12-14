@@ -35,3 +35,5 @@ use the editor.
 - Product detail routes use products_.$id.tsx to avoid nesting under the catalogue UI.
 - Keep colors and layout styles in src/styles.css using semantic oklch tokens to preserve the industrial visual system.
 - Contact submissions use a validated server function and a private Cloud table; no public submission read path exists.
+- Keep the support-topic controls and enquiry UI in src/components/contact-experience.tsx, shared by the homepage and contact route so both submission paths remain consistent.
+- Keep editorial pull-quote content in src/components/social-proof.tsx and label it as editorial until verified customer stories are supplied; local adaptations must not be described as licensed React Bits Pro blocks.
