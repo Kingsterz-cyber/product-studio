@@ -40,6 +40,9 @@ use the editor.
 - Contact submissions use a validated server function and a private Cloud table; no public submission read path exists.
 - Keep the support-topic controls and enquiry UI in src/components/contact-experience.tsx, shared by the homepage and contact route so both submission paths remain consistent.
 - Keep editorial pull-quote content in src/components/social-proof.tsx and label it as editorial until verified customer stories are supplied; local adaptations must not be described as licensed React Bits Pro blocks.
-- Keep service cards in src/components/services-grid.tsx and reuse them on the homepage and service route so service scopes agree.
+- Keep the numbered service index in src/components/services-grid.tsx and reuse them on the homepage and service route so service scopes agree.
 - Keep RWF formatting and WhatsApp message construction in src/lib/whatsapp.ts; all product purchase links must use the shared helper so recipient and indicative-price disclosures stay consistent.
 - Keep homepage catalogue search and category filters in route search parameters so filtered views survive reloads and direct links.
+
+- Reuse src/components/training-section.tsx on the homepage and training route so learning areas and enquiry links stay consistent.
+- Scope studio-gradient tokens and editorial index styling in src/styles.css to dark chapters; preserve light product and contact surfaces for readability.

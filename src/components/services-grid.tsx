@@ -1,89 +1,37 @@
 import { Link } from "@tanstack/react-router";
-import {
-  Activity,
-  ArrowUpRight,
-  CalendarCheck,
-  Gauge,
-  PanelsTopLeft,
-  RefreshCw,
-  Wrench,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const serviceOptions = [
-  {
-    icon: Activity,
-    title: "Emergency Diagnostics & Repair",
-    description: "Methodical troubleshooting for generator breakdowns, starting faults and power interruptions.",
-  },
-  {
-    icon: CalendarCheck,
-    title: "Preventive Maintenance",
-    description: "Scheduled inspections, fluid and filter replacement, and maintenance planning for your equipment.",
-  },
-  {
-    icon: PanelsTopLeft,
-    title: "ATS & Synchronization Panels",
-    description: "Enquiries for Automatic Transfer Switch commissioning, panel wiring and load-balancing requirements.",
-  },
-  {
-    icon: RefreshCw,
-    title: "Alternator & AVR Service",
-    description: "Alternator maintenance, voltage-stability investigation and AVR calibration requirements.",
-  },
-  {
-    icon: Gauge,
-    title: "Load Bank & Insulation Testing",
-    description: "Step-load capacity testing, thermal observations and insulation-verification enquiries.",
-  },
-  {
-    icon: Wrench,
-    title: "Field Troubleshooting",
-    description: "On-site mechanical and electrical fault finding, with the scope agreed before work begins.",
-  },
+  { title: "Emergency Generator Repair", description: "Help when your generator will not start, stops unexpectedly or loses power." },
+  { title: "Scheduled Servicing & Filter Changes", description: "Routine inspections, oil and filter changes to keep your equipment maintained." },
+  { title: "Automatic Power Switching (ATS Panels)", description: "Support for panels that switch your building between mains and generator power." },
+  { title: "Alternator Repair & Voltage Checks", description: "Investigate unstable voltage and problems with the part that produces electricity." },
+  { title: "Power Capacity & Safety Testing", description: "Check how your generator handles electrical loads and assess insulation condition." },
+  { title: "On-Site Fault Finding & Wiring", description: "Find mechanical and electrical faults at your site, with the work agreed before starting." },
 ];
 
 export function ServicesGrid() {
   return (
-    <section id="services" className="section services-cards-section" aria-labelledby="services-title">
-      <div className="container">
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow">ELECTROMECHANICAL SERVICES</span>
-            <h2 id="services-title">
-              Practical support for
-              <br />
-              <em>the whole power system.</em>
-            </h2>
-          </div>
-          <p>
-            Choose the closest service area. Scope, suitability and scheduling are confirmed on enquiry.
-          </p>
+    <section id="services" className="section studio-gradient-section services-index-section" aria-labelledby="services-title">
+      <div className="container studio-editorial-grid">
+        <div className="studio-editorial-copy">
+          <span className="eyebrow studio-eyebrow">ELECTROMECHANICAL SERVICES</span>
+          <h2 id="services-title">Keep power running.<br /><em>Prevent costly downtime.</em></h2>
+          <p>From a generator that will not start to routine servicing, start with the problem you need solved. We’ll discuss your equipment and agree the right scope of work.</p>
+          <Link to="/contact" search={{ subject: "Service enquiry" }} className="button primary studio-cta">Request Service <ArrowUpRight size={18} /></Link>
+          <small>Scope, suitability and scheduling are confirmed on enquiry.</small>
         </div>
-        <div className="services-card-grid">
+        <ol className="studio-index-list" aria-label="Generator services">
           {serviceOptions.map((service, index) => (
-            <article
-              className="service-option-card"
-              key={service.title}
-              style={{ animationDelay: `${index * 70}ms` }}
-            >
-              <div className="service-option-topline">
-                <span className="service-option-icon">
-                  <service.icon size={23} strokeWidth={1.5} />
-                </span>
-                <span className="numeric">0{index + 1}</span>
-              </div>
-              <h3>{service.title}</h3>
-              <p>{service.description}</p>
-              <Link
-                to="/contact"
-                search={{ subject: `Service enquiry: ${service.title}` }}
-                className="service-option-action"
-              >
-                Discuss this service <ArrowUpRight size={16} />
+            <li key={service.title}>
+              <Link to="/contact" search={{ subject: `Service enquiry: ${service.title}` }} className="studio-index-row">
+                <span className="numeric studio-row-number">0{index + 1}</span>
+                <span className="studio-row-copy"><strong>{service.title}</strong><span>{service.description}</span></span>
+                <ArrowUpRight size={19} aria-hidden="true" />
               </Link>
-            </article>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

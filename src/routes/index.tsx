@@ -4,11 +4,12 @@ import { useMemo } from "react";
 import { z } from "zod";
 import generator from "../assets/generator-studio.jpeg.asset.json";
 import { categories, filterProducts, products } from "../lib/catalog";
-import { pageHead, trainingAreas } from "../lib/site";
+import { pageHead } from "../lib/site";
 import { generalWhatsAppUrl } from "../lib/whatsapp";
 import { ProductCard } from "../components/product-card";
 import { ContactExperience } from "../components/contact-experience";
 import { ServicesGrid } from "../components/services-grid";
+import { TrainingSection } from "../components/training-section";
 
 export const Route = createFileRoute("/")({
   validateSearch: z.object({ q: z.string().optional(), category: z.string().optional() }),
@@ -50,7 +51,7 @@ function Home() {
 
   return (
     <>
-      <section className="hero">
+      <section className="hero studio-gradient-section">
         <img
           className="hero-photo"
           src={generator.url}
@@ -214,38 +215,7 @@ function Home() {
 
       <ServicesGrid />
 
-      <section id="training" className="section training-home" aria-labelledby="training-title">
-        <div className="container training-home-grid">
-          <div>
-            <span className="eyebrow gold">PRACTICAL TECHNICAL TRAINING</span>
-            <h2 id="training-title">
-              Understand the system.
-              <br />
-              <span>Develop the skill.</span>
-            </h2>
-            <p>
-              Explore practical learning around generator systems, diesel engines, maintenance and
-              structured troubleshooting. Course scope, dates and format are confirmed on enquiry.
-            </p>
-            <Link
-              to="/contact"
-              search={{ subject: "Technical training enquiry" }}
-              className="button primary"
-            >
-              Enquire About Training <ArrowUpRight size={18} />
-            </Link>
-          </div>
-          <ol className="training-topic-list">
-            {trainingAreas.map((area, index) => (
-              <li key={area}>
-                <span className="numeric">0{index + 1}</span>
-                <strong>{area}</strong>
-                <ArrowUpRight size={17} />
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <TrainingSection />
 
       <section id="about" className="section about-home" aria-labelledby="about-title">
         <div className="container about-home-panel">
