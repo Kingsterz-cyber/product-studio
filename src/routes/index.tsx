@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown, MessageCircle, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { z } from "zod";
 import generator from "../assets/generator-studio.jpeg.asset.json";
 import { categories, filterProducts, products } from "../lib/catalog";
 import { pageHead, trainingAreas } from "../lib/site";
@@ -10,6 +11,7 @@ import { ContactExperience } from "../components/contact-experience";
 import { ServicesGrid } from "../components/services-grid";
 
 export const Route = createFileRoute("/")({
+  validateSearch: z.object({ q: z.string().optional(), category: z.string().optional() }),
   head: () =>
     pageHead(
       "Generator Parts & Electromechanical Engineering",
@@ -23,8 +25,23 @@ const hubCategories = categories.filter((category) =>
 );
 
 function Home() {
-  const [query, setQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState("");
+  const search = Route.useSearch();
+  const navigate = Route.useNavigate();
+  const query = (search.q ?? "").slice(0, 200);
+  const activeCategory = search.category ?? "";
+  const setQuery = (value: string) =>
+    void navigate({
+      to: ".",
+      search: (prev) => ({ ...prev, q: value || undefined }),
+      replace: true,
+      resetScroll: false,
+    });
+  const setActiveCategory = (value: string) =>
+    void navigate({
+      to: ".",
+      search: (prev) => ({ ...prev, category: value || undefined }),
+      resetScroll: false,
+    });
   const matchingProducts = useMemo(
     () => filterProducts(query, activeCategory),
     [query, activeCategory],
@@ -57,9 +74,9 @@ function Home() {
             Start with the part, the fault or the skill you want to develop.
           </p>
           <div className="hero-buttons">
-            <a href="#parts" className="button primary">
+            <Link to="/" hash="parts" className="button primary">
               Explore Parts <ArrowRight size={18} />
-            </a>
+            </Link>
             <a
               href={generalWhatsAppUrl}
               target="_blank"
@@ -69,12 +86,12 @@ function Home() {
               <MessageCircle size={17} /> WhatsApp Engineering
             </a>
           </div>
-          <a href="#parts" className="hero-explore">
+          <Link to="/" hash="parts" className="hero-explore">
             <span className="scroll-circle">
               <ChevronDown size={16} />
             </span>
             FIND YOUR NEXT COMPONENT
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -100,13 +117,18 @@ function Home() {
               <Search size={20} />
               <span className="sr-only">Search the product catalogue</span>
               <input
+                aria-label="Search the product catalogue"
                 value={query}
                 maxLength={200}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search products, brands or part numbers…"
               />
               {query && (
-                <button type="button" onClick={() => setQuery("")} aria-label="Clear product search">
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  aria-label="Clear product search"
+                >
                   Clear
                 </button>
               )}
@@ -159,7 +181,11 @@ function Home() {
               <Search size={30} />
               <h3>No matching components.</h3>
               <p>Try another name or part number, or send the requirement to our team.</p>
-              <Link to="/contact" search={{ subject: "Help identifying a component" }} className="button primary">
+              <Link
+                to="/contact"
+                search={{ subject: "Help identifying a component" }}
+                className="button primary"
+              >
                 Ask about a part <ArrowUpRight size={16} />
               </Link>
             </div>

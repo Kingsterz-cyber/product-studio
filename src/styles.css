@@ -2519,8 +2519,18 @@ p {
 }
 .hero-shade {
   background:
-    radial-gradient(circle at 72% 24%, transparent, color-mix(in oklab, var(--industrial) 30%, transparent) 55%),
-    linear-gradient(90deg, var(--industrial) 0%, color-mix(in oklab, var(--industrial) 96%, transparent) 25%, color-mix(in oklab, var(--industrial) 45%, transparent) 52%, transparent 78%),
+    radial-gradient(
+      circle at 72% 24%,
+      transparent,
+      color-mix(in oklab, var(--industrial) 30%, transparent) 55%
+    ),
+    linear-gradient(
+      90deg,
+      var(--industrial) 0%,
+      color-mix(in oklab, var(--industrial) 96%, transparent) 25%,
+      color-mix(in oklab, var(--industrial) 45%, transparent) 52%,
+      transparent 78%
+    ),
     linear-gradient(0deg, var(--industrial), transparent 20%);
 }
 .hero-content {
@@ -2572,7 +2582,11 @@ p {
   padding: 175px 0 88px;
   color: var(--background);
   background:
-    radial-gradient(circle at 80% 15%, color-mix(in oklab, var(--gold) 12%, transparent), transparent 35%),
+    radial-gradient(
+      circle at 80% 15%,
+      color-mix(in oklab, var(--gold) 12%, transparent),
+      transparent 35%
+    ),
     var(--industrial);
   border-color: var(--glass-dark-border);
 }
@@ -2872,7 +2886,11 @@ p {
 .social-proof-section {
   color: var(--background);
   background:
-    radial-gradient(circle at 10% 20%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 30%),
+    radial-gradient(
+      circle at 10% 20%,
+      color-mix(in oklab, var(--gold) 10%, transparent),
+      transparent 30%
+    ),
     var(--industrial);
 }
 .social-proof-layout {
@@ -3090,7 +3108,11 @@ p {
   border: 1px solid var(--glass-dark-border);
   border-radius: 24px;
   background:
-    radial-gradient(circle at 90% 5%, color-mix(in oklab, var(--gold) 20%, transparent), transparent 35%),
+    radial-gradient(
+      circle at 90% 5%,
+      color-mix(in oklab, var(--gold) 20%, transparent),
+      transparent 35%
+    ),
     var(--industrial);
   box-shadow: var(--shadow-soft);
   overflow: hidden;
@@ -3639,8 +3661,18 @@ h2 em,
 
 .hero-shade {
   background:
-    radial-gradient(circle at 72% 24%, transparent, color-mix(in oklab, var(--industrial) 24%, transparent) 58%),
-    linear-gradient(90deg, var(--industrial) 0%, color-mix(in oklab, var(--industrial) 96%, transparent) 28%, color-mix(in oklab, var(--industrial) 42%, transparent) 56%, transparent 82%),
+    radial-gradient(
+      circle at 72% 24%,
+      transparent,
+      color-mix(in oklab, var(--industrial) 24%, transparent) 58%
+    ),
+    linear-gradient(
+      90deg,
+      var(--industrial) 0%,
+      color-mix(in oklab, var(--industrial) 96%, transparent) 28%,
+      color-mix(in oklab, var(--industrial) 42%, transparent) 56%,
+      transparent 82%
+    ),
     linear-gradient(0deg, var(--industrial), transparent 20%);
 }
 
@@ -3736,7 +3768,11 @@ h2 em,
   border-radius: 999px;
   background: transparent;
   font-size: 12px;
-  transition: color 0.25s, background 0.25s, border-color 0.25s, transform 0.25s;
+  transition:
+    color 0.25s,
+    background 0.25s,
+    border-color 0.25s,
+    transform 0.25s;
 }
 
 .hub-category-pills button:hover {
@@ -3932,7 +3968,10 @@ h2 em,
   backdrop-filter: blur(16px);
   box-shadow: 0 10px 30px oklch(0.365013 0.060367 236.363 / 0.055);
   animation: service-card-in 0.55s both ease-out;
-  transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+  transition:
+    transform 0.3s,
+    border-color 0.3s,
+    box-shadow 0.3s;
 }
 
 .service-option-card:hover {
@@ -3958,7 +3997,9 @@ h2 em,
   color: var(--silver);
   border-radius: 14px;
   background: var(--industrial);
-  transition: transform 0.3s, background 0.3s;
+  transition:
+    transform 0.3s,
+    background 0.3s;
 }
 
 .service-option-card:hover .service-option-icon {
@@ -4009,7 +4050,11 @@ h2 em,
   scroll-margin-top: 86px;
   color: var(--primary-foreground);
   background:
-    radial-gradient(circle at 85% 15%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 34%),
+    radial-gradient(
+      circle at 85% 15%,
+      color-mix(in oklab, var(--primary) 26%, transparent),
+      transparent 34%
+    ),
     var(--industrial);
 }
 
@@ -4129,7 +4174,9 @@ h2 em,
   border-radius: 20px;
   background: var(--industrial);
   box-shadow: var(--shadow-soft);
-  transition: transform 0.25s, background 0.25s;
+  transition:
+    transform 0.25s,
+    background 0.25s;
 }
 
 .contact-whatsapp-banner:hover {
@@ -4192,7 +4239,11 @@ h2 em,
 
 .responder-card {
   background:
-    radial-gradient(circle at 90% 5%, color-mix(in oklab, var(--primary) 30%, transparent), transparent 38%),
+    radial-gradient(
+      circle at 90% 5%,
+      color-mix(in oklab, var(--primary) 30%, transparent),
+      transparent 38%
+    ),
     var(--industrial);
 }
 
@@ -4478,3 +4529,17 @@ h2 em,
   }
 }
 
+/* Preserve contrast while keeping the selected blue as the interaction accent. */
+.button.primary {
+  background: color-mix(in oklab, var(--primary) 80%, var(--industrial));
+}
+.eyebrow::before,
+.page-intro::after {
+  content: none;
+  display: none;
+}
+@media (min-width: 1101px) {
+  .menu-toggle {
+    display: none;
+  }
+}

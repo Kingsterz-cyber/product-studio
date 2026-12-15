@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,9 +28,11 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Website architecture
+
 - Keep the supplied product metadata and asset imports in src/lib/catalog.ts; search and category counts use this single source so catalogue paths agree.
 - Keep site navigation and footer in the root layout; content pages remain separate file routes for direct links and discoverability.
 - Product detail routes use products_.$id.tsx to avoid nesting under the catalogue UI.
@@ -37,3 +40,6 @@ use the editor.
 - Contact submissions use a validated server function and a private Cloud table; no public submission read path exists.
 - Keep the support-topic controls and enquiry UI in src/components/contact-experience.tsx, shared by the homepage and contact route so both submission paths remain consistent.
 - Keep editorial pull-quote content in src/components/social-proof.tsx and label it as editorial until verified customer stories are supplied; local adaptations must not be described as licensed React Bits Pro blocks.
+- Keep service cards in src/components/services-grid.tsx and reuse them on the homepage and service route so service scopes agree.
+- Keep RWF formatting and WhatsApp message construction in src/lib/whatsapp.ts; all product purchase links must use the shared helper so recipient and indicative-price disclosures stay consistent.
+- Keep homepage catalogue search and category filters in route search parameters so filtered views survive reloads and direct links.

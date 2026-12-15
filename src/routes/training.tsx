@@ -53,15 +53,12 @@ function Training() {
             Enquire About Training <ArrowUpRight size={17} />
           </Link>
         </div>
-        <div className="intro-visual">
-          <img
-            src={workshop.url}
-            alt="Representative technical workshop learning environment"
-            width={1792}
-            height={1008}
-            fetchPriority="high"
-          />
-          <span className="photo-credit">Representative learning imagery</span>
+        <div className="training-page-principle">
+          <span>01 / 05</span>
+          <h3>From principles to practice.</h3>
+          <p>
+            Generator systems, maintenance and structured troubleshooting—without the guesswork.
+          </p>
         </div>
       </div>
       <section className="section alternate-section">
